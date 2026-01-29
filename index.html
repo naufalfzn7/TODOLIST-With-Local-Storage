@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To Do List</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Fira Code";
+        /* border: 1px solid black; */
+      }
+      body {
+        height: 100vh;
+        width: 100%;
+        background-color: antiquewhite;
+      }
+
+      .container {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+      }
+
+      #addTodo {
+        padding: 10px;
+        width: 300px;
+        font-size: 16px;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+      }
+      #addBtn {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+        background-color: white;
+        cursor: pointer;
+      }
+
+      #addBtn:hover {
+        background-color: #f0f0f0;
+      }
+
+      #addBtn:active {
+        background-color: #e0e0e0;
+      }
+
+      #addTodo:focus::placeholder {
+        color: transparent;
+      }
+
+      #addTodo:focus {
+        outline: none;
+        border-color: #7006f9;
+      }
+
+      #todoList {
+        margin-top: 30px;
+        width: 100%;
+        max-width: 500px;
+        height: au;
+        border: 2px solid #ccc;
+        border-radius: 10px;
+        box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
+        background-color: violet;
+        padding: 5px;
+      }
+
+      .list {
+        list-style-type: none;
+        margin: 0;
+      }
+      .item-list {
+        padding: 10px;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .completed {
+        text-decoration: line-through;
+        color: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Welcome to the To Do List App</h1>
+      <div>
+        <input type="text" id="addTodo" placeholder="Add Your Todo Here" />
+        <button id="addBtn">Add To Do</button>
+      </div>
+      <div id="todoList">
+        <!-- Todo List will be displayed here -->
+        <!-- <p
+          style="
+            text-align: center;
+            margin: auto;
+            width: 100%;
+            padding-top: 30px;
+            color: white;
+          "
+        >
+          There are no todos yet.
+        </p> -->
+        <ul class="list">
+          <!-- List items will go here -->
+          <li class="item-list">Sample Todo Item</li>
+          <li class="item-list">Another Sample Todo Item</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+  <script>
+    let todoListObject = {};
+    const storedTodoList = localStorage.getItem("todoList");
+    if (storedTodoList) {
+      todoListObject = JSON.parse(storedTodoList);
+    }
+
+    const todoListElement = document.querySelector(".list");
+
+    const handleAddTodo = () => {
+      const todoInput = document.getElementById("addTodo");
+      const newTodoText = todoInput.value.trim();
+      if (newTodoText !== "") {
+        const newKey = Object.keys(todoListObject).length + 1;
+        todoListObject[newKey] = {
+          text: newTodoText,
+          completed: false,
+        };
+        todoInput.value = "";
+        renderTodoList();
+      }
+    };
+    document.getElementById("addBtn").addEventListener("click", handleAddTodo);
+
+    const handleDeleteTodo = (key) => {
+      delete todoListObject[key];
+      // Re-index the keys
+      const reIndexedTodoList = {};
+      let newIndex = 1;
+      for (const oldKey in todoListObject) {
+        reIndexedTodoList[newIndex] = todoListObject[oldKey];
+        newIndex++;
+      }
+      todoListObject = reIndexedTodoList;
+      renderTodoList();
+    };
+
+    const handleToggleComplete = (key) => {
+      todoListObject[key].completed = !todoListObject[key].completed;
+      renderTodoList();
+    };
+
+    function renderTodoList() {
+      todoListElement.innerHTML = "";
+      if (Object.keys(todoListObject).length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.style.textAlign = "center";
+        emptyMessage.style.margin = "auto";
+        emptyMessage.style.width = "100%";
+        emptyMessage.style.color = "white";
+        emptyMessage.textContent = "There are no todos yet.";
+        todoListElement.appendChild(emptyMessage);
+        return;
+      }
+      for (const key in todoListObject) {
+        const listItem = document.createElement("li");
+        listItem.className = "item-list";
+        listItem.textContent = key + "." + todoListObject[key].text;
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.style.marginLeft = "10px";
+        const doneButton = document.createElement("button");
+        doneButton.textContent = "Done";
+        doneButton.style.marginLeft = "10px";
+        listItem.appendChild(deleteButton);
+        listItem.appendChild(doneButton);
+        todoListElement.appendChild(listItem);
+        if (todoListObject[key].completed) {
+          listItem.style.textDecoration = "line-through";
+        }
+        deleteButton.addEventListener("click", () => handleDeleteTodo(key));
+        doneButton.addEventListener("click", () => handleToggleComplete(key));
+      }
+      localStorage.setItem("todoList", JSON.stringify(todoListObject));
+    }
+    renderTodoList();
+  </script>
+</html>

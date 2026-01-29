@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To Do List</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Fira Code";
+        /* border: 1px solid black; */
+      }
+      body {
+        height: 100vh;
+        width: 100%;
+        background-color: antiquewhite;
+      }
+
+      .container {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+      }
+
+      #addTodo {
+        padding: 10px;
+        width: 300px;
+        font-size: 16px;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+      }
+      #addBtn {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+        background-color: white;
+        cursor: pointer;
+      }
+
+      #addBtn:hover {
+        background-color: #f0f0f0;
+      }
+
+      #addBtn:active {
+        background-color: #e0e0e0;
+      }
+
+      #addTodo:focus::placeholder {
+        color: transparent;
+      }
+
+      #addTodo:focus {
+        outline: none;
+        border-color: #7006f9;
+      }
+
+      #todoList {
+        margin-top: 30px;
+        width: 100%;
+        max-width: 500px;
+        height: 100px;
+        border: 2px solid #ccc;
+        border-radius: 10px;
+        box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
+        background-color: violet;
+        padding: 5px;
+      }
+
+        .list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .item-list {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Welcome to the To Do List App</h1>
+      <div>
+        <input type="text" id="addTodo" placeholder="Add Your Todo Here" />
+        <button id="addBtn">Add To Do</button>
+      </div>
+      <div id="todoList">
+        <!-- Todo List will be displayed here -->
+        <p
+          style="
+            text-align: center;
+            margin: auto;
+            width: 100%;
+            padding-top: 30px;
+            color: white;
+          "
+        >
+          There are no todos yet.
+        </p>
+        <ul class="list">
+            <!-- List items will go here -->
+             <li class="item-list">
+                Sample Todo Item
+             </li>
+             <li class="item-list">
+                Another Sample Todo Item
+             </li>
+        </ul>
+    </div>
+  </body>
+</html>
